@@ -22,12 +22,8 @@
       "icon.png"
     ],
     "win": {
-      "target": "nsis",
+      "target": "zip",
       "icon": "icon.ico"
-    },
-    "nsis": {
-      "oneClick": true,
-      "perMachine": false
     }
   }
 }

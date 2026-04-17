@@ -29,18 +29,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows installer
+      - name: Build Windows zip
         run: npm run dist
 
-      - name: Rename installer
-        run: mv "dist/AlleriX Setup 1.0.0.exe" dist/AlleriX-Setup.exe
+      - name: Rename zip
+        run: mv "dist/AlleriX-1.0.0-win.zip" dist/AlleriX-Windows.zip
         shell: bash
 
-      - name: Upload installer artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: AlleriX-Windows
-          path: dist/AlleriX-Setup.exe
+          path: dist/AlleriX-Windows.zip
           retention-days: 30
 
       - name: Create or update GitHub Release
@@ -51,8 +51,10 @@ jobs:
           body: |
             ## Download AlleriX for Windows
 
-            **Download AlleriX-Setup.exe below and double-click to install.**
+            **Download AlleriX-Windows.zip** → right-click it → Properties → tick **Unblock** → OK → extract → run **AlleriX.exe**
+
+            > The Unblock step removes the Windows internet security flag so SmartScreen does not block it.
 
             Built automatically from the latest commit on `main`.
-          files: dist/AlleriX-Setup.exe
+          files: dist/AlleriX-Windows.zip
           make_latest: true

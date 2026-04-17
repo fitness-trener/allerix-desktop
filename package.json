@@ -1,0 +1,35 @@
+{
+  "name": "allerix",
+  "version": "1.0.0",
+  "description": "AlleriX — AI Allergy Protection",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.allerix.app",
+    "productName": "AlleriX",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "installerIcon": "icon.png",
+      "uninstallerIcon": "icon.png"
+    }
+  }
+}

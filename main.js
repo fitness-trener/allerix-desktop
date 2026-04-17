@@ -9,7 +9,7 @@ function createWindow() {
     minHeight: 640,
     resizable: true,
     title: 'AlleriX',
-    icon: path.join(__dirname, 'icon.png'),
+    icon: path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

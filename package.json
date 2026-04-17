@@ -23,13 +23,11 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "icon.png"
+      "icon": "icon.ico"
     },
     "nsis": {
       "oneClick": true,
-      "perMachine": false,
-      "installerIcon": "icon.png",
-      "uninstallerIcon": "icon.png"
+      "perMachine": false
     }
   }
 }
